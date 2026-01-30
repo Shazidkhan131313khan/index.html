@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>ViralClip AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #0f172a;
+      color: white;
+      font-family: Arial;
+      text-align: center;
+      padding: 20px;
+    }
+    input, button {
+      width: 100%;
+      padding: 15px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: none;
+    }
+    button {
+      background: #22c55e;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🎬 ViralClip AI</h2>
+<p>Paste YouTube link</p>
+
+<input id="url" placeholder="https://youtube.com/..." />
+<button onclick="generate()">Generate Clips</button>
+
+<p id="status"></p>
+
+<script>
+async function generate() {
+  document.getElementById("status").innerText = "Processing...";
+
+  const res = await fetch("https://YOUR-RAILWAY-URL/process", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({
+      url: document.getElementById("url").value
+    })
+  });
+
+  document.getElementById("status").innerText =
+    "✅ Done! Clips are being generated.";
+}
+</script>
+
+</body>
+</html>
